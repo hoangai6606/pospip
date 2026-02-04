@@ -1,0 +1,1 @@
+pos/pos/tailwind.config.ts

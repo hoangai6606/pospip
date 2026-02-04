@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(npm --version:*)",
+      "Bash(npm run dev:*)",
+      "Bash(chmod:*)",
+      "Bash(npx tsx:*)",
+      "Bash(npm run db:push:*)",
+      "Bash(ss:*)",
+      "Bash(netstat:*)",
+      "Bash(lsof:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+#!/bin/bash
+aider --model openai/glm-4.7 "$@"

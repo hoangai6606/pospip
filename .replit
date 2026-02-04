@@ -1,0 +1,14 @@
+modules = ["nodejs-20"]
+
+[agent]
+expertMode = true
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[deployment]
+# Tạo symlinks, cài dependencies, build, và start server
+build = ["sh", "-c", "bash setup-symlinks.sh && cd pos/pos && npm install && npm run build"]
+run = ["sh", "-c", "cd pos/pos && npm start"]
+deploymentTarget = "cloudrun"
