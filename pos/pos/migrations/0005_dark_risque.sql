@@ -1,0 +1,1 @@
+ALTER TYPE "public"."activity_action" ADD VALUE 'order_settle_debt';
