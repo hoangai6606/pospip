@@ -1,7 +1,8 @@
-modules = ["nodejs-20"]
+modules = ["nodejs-20", "python-3.11"]
 
 [agent]
 expertMode = true
+integrations = ["github:1.0.0"]
 
 [[ports]]
 localPort = 3000
@@ -12,3 +13,6 @@ externalPort = 80
 build = ["sh", "-c", "bash setup-symlinks.sh && cd pos/pos && npm install && npm run build"]
 run = ["sh", "-c", "cd pos/pos && npm start"]
 deploymentTarget = "cloudrun"
+
+[nix]
+channel = "stable-25_05"
