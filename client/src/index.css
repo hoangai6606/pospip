@@ -1,0 +1,858 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT MODE - Figma Imapos Indigo Color Scheme */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(99, 102, 241, .05);
+  --elevate-2: rgba(99, 102, 241, .10);
+  /* Gray background */
+  --background: 220 15% 97%;  /* gray-50 */
+  /* Dark gray text */
+  --foreground: 220 20% 15%;  /* gray-900 */
+  /* Light border */
+  --border: 214 20% 88%;  /* gray-200 */
+  /* White card */
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 15%;
+  --card-border: 214 20% 88%;
+  /* White sidebar */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 220 20% 20%;
+  --sidebar-border: 214 20% 88%;
+  /* Indigo primary */
+  --sidebar-primary: 239 84% 67%;  /* indigo-500 */
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 15% 95%;
+  --sidebar-accent-foreground: 220 20% 20%;
+  --sidebar-ring: 239 84% 67%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 15%;
+  --popover-border: 214 20% 88%;
+  /* Indigo primary */
+  --primary: 239 84% 67%;  /* indigo-500 */
+  --primary-foreground: 0 0% 100%;
+  /* Light gray secondary */
+  --secondary: 220 15% 95%;  /* gray-100 */
+  --secondary-foreground: 220 20% 20%;
+  --muted: 220 15% 95%;
+  --muted-foreground: 215 10% 50%;  /* gray-500 */
+  /* Indigo accent */
+  --accent: 239 84% 67%;
+  --accent-foreground: 0 0% 100%;
+  /* Red for destructive */
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 0 0% 100%;
+  --ring: 239 84% 67%;
+  /* Chart colors - indigo themed */
+  --chart-1: 239 84% 67%;
+  --chart-2: 220 15% 55%;
+  --chart-3: 45 93% 47%;
+  --chart-4: 220 20% 45%;
+  --chart-5: 215 20% 40%;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.5rem;  /* 8px - Figma spec */
+  --shadow-2xs: 0px 2px 0px 0px hsl(239 84% 67% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(239 84% 67% / 0.00);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.1), 0px 4px 6px -4px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.1), 0px 8px 10px -6px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+/* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+  /* Dark gray background */
+  --background: 220 15% 10%;
+  /* Light gray text */
+  --foreground: 220 15% 90%;
+  /* Dark border */
+  --border: 215 15% 20%;
+  /* Dark card */
+  --card: 220 15% 12%;
+  --card-foreground: 220 15% 90%;
+  --card-border: 215 15% 20%;
+  --sidebar: 220 15% 12%;
+  --sidebar-foreground: 220 15% 90%;
+  --sidebar-border: 215 15% 20%;
+  /* Indigo primary for dark mode */
+  --sidebar-primary: 239 84% 67%;  /* indigo-500 */
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 215 15% 15%;
+  --sidebar-accent-foreground: 239 84% 67%;
+  --sidebar-ring: 239 84% 67%;
+  --popover: 220 15% 12%;
+  --popover-foreground: 220 15% 90%;
+  --popover-border: 215 15% 20%;
+  /* Indigo primary */
+  --primary: 239 84% 67%;
+  --primary-foreground: 0 0% 100%;
+  /* Dark secondary */
+  --secondary: 215 15% 15%;
+  --secondary-foreground: 220 15% 90%;
+  --muted: 215 15% 15%;
+  --muted-foreground: 215 10% 60%;
+  /* Indigo accent */
+  --accent: 215 15% 15%;
+  --accent-foreground: 239 84% 67%;
+  /* Red for destructive */
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 215 15% 15%;
+  --ring: 239 84% 67%;
+  /* Chart colors - indigo themed for dark mode */
+  --chart-1: 239 84% 67%;
+  --chart-2: 220 15% 55%;
+  --chart-3: 45 93% 47%;
+  --chart-4: 220 20% 45%;
+  --chart-5: 220 15% 60%;
+  --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.3);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.4), 0px 1px 2px -1px hsl(0 0% 0% / 0.4);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.4), 0px 2px 4px -2px hsl(0 0% 0% / 0.4);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.4), 0px 4px 6px -4px hsl(0 0% 0% / 0.4);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.4), 0px 8px 10px -6px hsl(0 0% 0% / 0.4);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.6);
+
+/* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {}
+
+  .no-default-active-elevate {}
+
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: -1;
+    /* sits behind content but above backdrop */
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: 999;
+    /* sits in front of content */
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* ========================================
+     ENHANCED UI - Figma Imapos Indigo Theme
+     ======================================== */
+
+  /* Smooth transitions for all interactive elements */
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-bounce {
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  /* Hover lift effect with indigo shadow */
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  /* Button press effect */
+  .button-press:active {
+    transform: scale(0.97);
+  }
+
+  /* Indigo glow effect */
+  .glow-indigo {
+    box-shadow: 0 0 20px rgb(99 102 241 / 0.3);
+  }
+  .glow-indigo-sm {
+    box-shadow: 0 0 10px rgb(99 102 241 / 0.25);
+  }
+
+  /* Legacy glow-orange - keeping for compatibility */
+  .glow-orange {
+    box-shadow: 0 0 20px rgb(99 102 241 / 0.3);
+  }
+  .glow-orange-sm {
+    box-shadow: 0 0 10px rgb(99 102 241 / 0.25);
+  }
+
+  /* Teal glow effect - kept for compatibility */
+  .glow-teal {
+    box-shadow: 0 0 20px rgb(99 102 241 / 0.3);
+  }
+  .glow-teal-sm {
+    box-shadow: 0 0 10px rgb(99 102 241 / 0.25);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, rgb(99 102 241) 0%, rgb(79 70 229) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-gray {
+    background: linear-gradient(135deg, rgb(249 250 251) 0%, rgb(243 244 246) 100%);
+  }
+
+  .gradient-indigo {
+    background: linear-gradient(135deg, rgb(99 102 241) 0%, rgb(79 70 229) 100%);
+  }
+
+  .gradient-gray-indigo {
+    background: linear-gradient(135deg, rgb(249 250 251) 0%, rgb(99 102 241) 100%);
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(135deg, rgb(255 255 255) 0%, rgb(249 250 251) 100%);
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    background: rgb(255 255 255 / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(229 231 235 / 0.5);
+  }
+
+  .glass-indigo {
+    background: rgb(99 102 241 / 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(99 102 241 / 0.1);
+  }
+
+  /* Card depth effects */
+  .card-elevated {
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .card-soft {
+    box-shadow:
+      0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  /* Border glow on hover */
+  .border-glow {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .border-glow:hover {
+    border-color: rgb(99 102 241);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+  }
+
+  /* Subtle noise texture overlay */
+  .noise-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-gray::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-gray::-webkit-scrollbar-track {
+    background: rgb(243 244 246);
+    border-radius: 4px;
+  }
+  .scrollbar-gray::-webkit-scrollbar-thumb {
+    background: rgb(209 213 219);
+    border-radius: 4px;
+  }
+  .scrollbar-gray::-webkit-scrollbar-thumb:hover {
+    background: rgb(156 163 175);
+  }
+
+  /* Legacy scrollbar-cream - keeping for compatibility */
+  .scrollbar-cream::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-cream::-webkit-scrollbar-track {
+    background: rgb(243 244 246);
+    border-radius: 4px;
+  }
+  .scrollbar-cream::-webkit-scrollbar-thumb {
+    background: rgb(209 213 219);
+    border-radius: 4px;
+  }
+  .scrollbar-cream::-webkit-scrollbar-thumb:hover {
+    background: rgb(99 102 241);
+  }
+
+  /* Legacy scrollbar-navy - keeping for compatibility */
+  .scrollbar-navy::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-navy::-webkit-scrollbar-track {
+    background: rgb(243 244 246);
+    border-radius: 4px;
+  }
+  .scrollbar-navy::-webkit-scrollbar-thumb {
+    background: rgb(209 213 219);
+    border-radius: 4px;
+  }
+  .scrollbar-navy::-webkit-scrollbar-thumb:hover {
+    background: rgb(99 102 241);
+  }
+
+  /* Animation keyframes */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes pulse-indigo {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgb(99 102 241 / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(99 102 241 / 0);
+    }
+  }
+
+  /* Legacy pulse-orange - keeping for compatibility */
+  @keyframes pulse-orange {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgb(99 102 241 / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(99 102 241 / 0);
+    }
+  }
+
+  /* Legacy pulse-teal - keeping for compatibility */
+  @keyframes pulse-teal {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgb(99 102 241 / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(99 102 241 / 0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(255 255 255) 0%,
+      rgb(243 244 246) 50%,
+      rgb(255 255 255) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-pulse-indigo {
+    animation: pulse-indigo 2s infinite;
+  }
+
+  .animate-pulse-orange {
+    animation: pulse-indigo 2s infinite;
+  }
+
+  /* Legacy animate-pulse-teal - keeping for compatibility */
+  .animate-pulse-teal {
+    animation: pulse-indigo 2s infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Stagger animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Focus ring with indigo color */
+  .focus-ring-indigo:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.3);
+  }
+
+  /* Legacy focus-ring-orange - keeping for compatibility */
+  .focus-ring-orange:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.3);
+  }
+
+  /* Legacy focus-ring-teal - keeping for compatibility */
+  .focus-ring-teal:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.3);
+  }
+
+  /* Sidebar menu item active indicator */
+  .nav-item-active {
+    position: relative;
+    background: rgb(239 246 255); /* indigo-50 */
+    color: rgb(99 102 241); /* indigo-500 */
+    font-weight: 500;
+  }
+  .nav-item-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: rgb(99 102 241); /* indigo-500 */
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Product card hover effect */
+  .product-card {
+    transition: all 0.2s ease;
+    border: 1px solid rgb(229 231 235);
+  }
+  .product-card:hover {
+    border-color: rgb(99 102 241);
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0.1),
+      0 2px 4px -2px rgb(0 0 0 / 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Cart tab active state */
+  .cart-tab-active {
+    background: rgb(99 102 241);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.3);
+  }
+
+  /* Stat card gradient accent */
+  .stat-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgb(99 102 241) 0%, rgb(79 70 229) 100%);
+  }
+
+  /* Button styles with indigo theme */
+  .btn-gray {
+    background: rgb(243 244 246);
+    color: rgb(17 24 39);
+    transition: all 0.2s ease;
+  }
+  .btn-gray:hover {
+    background: rgb(229 231 235);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  .btn-indigo {
+    background: rgb(99 102 241);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-indigo:hover {
+    background: rgb(79 70 229);
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.3);
+  }
+
+  .btn-indigo-gradient {
+    background: linear-gradient(135deg, rgb(99 102 241) 0%, rgb(79 70 229) 100%);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-indigo-gradient:hover {
+    background: linear-gradient(135deg, rgb(79 70 229) 0%, rgb(67 56 202) 100%);
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Legacy button styles - keeping for compatibility */
+  .btn-cream {
+    background: rgb(243 244 246);
+    color: rgb(17 24 39);
+    transition: all 0.2s ease;
+  }
+  .btn-cream:hover {
+    background: rgb(229 231 235);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  .btn-orange {
+    background: rgb(99 102 241);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-orange:hover {
+    background: rgb(79 70 229);
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.3);
+  }
+
+  .btn-orange-gradient {
+    background: linear-gradient(135deg, rgb(99 102 241) 0%, rgb(79 70 229) 100%);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-orange-gradient:hover {
+    background: linear-gradient(135deg, rgb(79 70 229) 0%, rgb(67 56 202) 100%);
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Legacy btn-teal, btn-navy - keeping for compatibility */
+  .btn-navy {
+    background: rgb(55 65 81);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-navy:hover {
+    background: rgb(31 41 55);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  }
+
+  .btn-teal {
+    background: rgb(99 102 241);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-teal:hover {
+    background: rgb(79 70 229);
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.3);
+  }
+
+  .btn-teal-gradient {
+    background: linear-gradient(135deg, rgb(99 102 241) 0%, rgb(79 70 229) 100%);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  .btn-teal-gradient:hover {
+    background: linear-gradient(135deg, rgb(79 70 229) 0%, rgb(67 56 202) 100%);
+    box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Input focus states */
+  .input-focus-indigo:focus {
+    border-color: rgb(99 102 241);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+  }
+
+  .input-focus-orange:focus {
+    border-color: rgb(99 102 241);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+  }
+
+  /* Legacy input-focus-teal - keeping for compatibility */
+  .input-focus-teal:focus {
+    border-color: rgb(99 102 241);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+  }
+
+  /* Table row hover */
+  .table-row-hover:hover {
+    background: rgb(249 250 251);
+  }
+
+  /* Badge colors */
+  .badge-gray {
+    background: rgb(243 244 246);
+    color: rgb(55 65 81);
+  }
+  .badge-indigo {
+    background: rgb(99 102 241);
+    color: white;
+  }
+  .badge-indigo-light {
+    background: rgb(238 242 255);
+    color: rgb(79 70 229);
+  }
+
+  /* Legacy badge classes - keeping for compatibility */
+  .badge-cream {
+    background: rgb(243 244 246);
+    color: rgb(55 65 81);
+  }
+  .badge-orange {
+    background: rgb(99 102 241);
+    color: white;
+  }
+  .badge-orange-light {
+    background: rgb(238 242 255);
+    color: rgb(79 70 229);
+  }
+
+  /* Legacy badge-navy, badge-teal - keeping for compatibility */
+  .badge-navy {
+    background: rgb(55 65 81);
+    color: white;
+  }
+  .badge-teal {
+    background: rgb(99 102 241);
+    color: white;
+  }
+  .badge-teal-light {
+    background: rgb(238 242 255);
+    color: rgb(79 70 229);
+  }
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+}

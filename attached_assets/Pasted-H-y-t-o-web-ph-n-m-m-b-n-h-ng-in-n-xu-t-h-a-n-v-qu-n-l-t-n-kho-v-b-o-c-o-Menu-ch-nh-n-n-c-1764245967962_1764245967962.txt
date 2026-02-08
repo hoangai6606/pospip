@@ -1,0 +1,109 @@
+Hãy tạo web phần mềm bán hàng, in đơn (xuất hóa đơn) và quản lí tồn kho và báo cáo
+Menu chính nên có các mục:
+- Dashboard (Tổng quan)
+- Sản phẩm (Quản lý sản phẩm)
+- Tồn kho (Nhập / điều chỉnh tồn)
+- Bán hàng (POS – tạo đơn)
+- Đơn hàng (Danh sách đơn + chi tiết hóa đơn)
+2. TRANG ĐĂNG NHẬP (LOGIN)
+------------------------------------------------
+- Một trang đơn giản với:
+  - Logo / tên hệ thống.
+  - Form gồm:
+    - Email / Tên đăng nhập.
+    - Mật khẩu.
+    - Nút “Đăng nhập”.
+    3. LAYOUT SAU ĐĂNG NHẬP
+------------------------------------------------
+Sau khi đăng nhập, hãy dùng một layout chung gồm:
+
+- Sidebar bên trái:
+  - Hiển thị logo nhỏ.
+  - Các mục menu: Dashboard, Sản phẩm, Tồn kho, Bán hàng, Đơn hàng.
+  - Mỗi mục khi bấm sẽ đổi trang tương ứng.
+- Topbar trên cùng:
+  - Hiển thị tên trang hiện tại.
+  - Hiển thị tên user (mock dữ liệu).
+  - Nút logout (chỉ cần xóa trạng thái login và quay về trang Login).
+- Khu nội dung:
+  - Là nơi render từng page/module.
+4. MODULE DASHBOARD (TỔNG QUAN)
+------------------------------------------------
+Mục tiêu: **hiển thị tổng quan nhanh** cho admin.
+
+Trên trang Dashboard, hãy chia layout thành vài phần:
+
+1. **Dòng đầu**: các “thẻ KPI” (stat card), ví dụ:
+   - Tổng doanh thu (giá trị giả).
+   - Tổng số đơn hàng.
+   - Giá trị đơn hàng trung bình.
+2. **Giữa trang**:
+   - Một biểu đồ đơn giản (line hoặc bar) minh họa doanh thu theo ngày (dùng dữ liệu giả).
+3. **Dưới cùng**:
+   - Một bảng “Top sản phẩm bán chạy
+   - Một bảng “Sản phẩm sắp hết hàng”
+   5. MODULE SẢN PHẨM (PRODUCTS)
+------------------------------------------------
+Mục tiêu: quản lý danh sách sản phẩm trong kho.
+
+Trên trang “Sản phẩm”, hãy tạo bảng quản lí danh sách tất cả sản phẩm để thể hiện ra frontend gồm:
+Ảnh/	Tên phiên bản sản phẩm/ Tồn kho	/Ngày khởi tạo (Ngày tạo sản phẩm tại web)/	Giá bán lẻ/	Giá nhập/
+1. **Tiêu đề + nút “Thêm sản phẩm”**.
+2. **Thanh tìm kiếm và bộ lọc**:
+   - Ô tìm kiếm theo tên / mã SKU.
+   - Bộ lọc theo loại sản phẩm (category).
+3. **Bảng danh sách sản phẩm**:
+   - Các cột ví dụ:
+     - SKU
+     - Tên sản phẩm
+     - Danh mục
+     - Đơn vị (cái, hộp, chai…)
+     - Giá bán
+     - Tồn kho hiện tại (hiển thị giả, chưa cần tính).
+     - Trạng thái (Đang kinh doanh / Ngừng kinh doanh).
+   - Mỗi dòng có nút “Sửa”, “Xóa” (hành động giả lập).
+
+4. **Form thêm / sửa sản phẩm** (có thể là popup hoặc section riêng):
+   - Field: SKU, Tên, Danh mục, Đơn vị, Giá vốn, Giá bán, Barcode (nếu có), Ngưỡng cảnh báo tồn kho.
+   - Nút Lưu / Hủy.
+   - Hiện tại chỉ cần thao tác trên **state ở frontend**, không cần lưu vào server.
+   6. MODULE TỒN KHO (INVENTORY)
+------------------------------------------------
+Mục tiêu: quản lý nhập kho và điều chỉnh tồn kho.
+
+Trên trang “Tồn kho”, chia thành 2 khu:
+
+1. **Khu nhập kho (Nhập hàng)**:
+   - Form chọn sản phẩm (dropdown / ô search).
+   - Ô nhập số lượng nhập.
+   - Ghi chú / lý do (ví dụ: nhập hàng từ nhà cung cấp A).
+   - Nút “Xác nhận nhập kho”.
+   - Khi bấm, chỉ cần:
+     - Thêm một dòng “biến động tồn kho” vào một bảng danh sách bên dưới (dữ liệu giả).
+
+2. **Khu điều chỉnh / lịch sử tồn kho**:
+   - Bảng lịch sử nhập / xuất (dữ liệu giả):
+     - Thời gian
+     - Sản phẩm
+     - Loại biến động (IN/OUT/ADJUST)
+     - Số lượng
+     - Ghi chú.
+   - Có thể có ô lọc theo sản phẩm / khoảng thời gian.
+ 7. MODULE BÁN HÀNG (POS – TẠO ĐƠN)
+------------------------------------------------
+Mục tiêu: tạo đơn bán hàng tại quầy.
+
+Trên trang “Bán hàng”, hãy xây UI gồm:
+
+1. **Khu tìm kiếm sản phẩm**:
+   - Ô tìm kiếm theo tên sản phẩm hoặc SKU.
+   - Danh sách kết quả 
+   - Mỗi kết quả khi click vô sẽ đưa vào phần tổng sản phẩm trong đơn 
+2. **Thông tin thanh toán**:
+   - Ô nhập tên khách hàng (tuỳ chọn),
+   - Chọn phương thức thanh toán (thanh toán bằng tiền mặt/ck/quẹt thẻ/công nợ)
+   - Nút “Tạo đơn”.
+
+Khi bấm “Tạo đơn”, hiện tại sẽ
+- Có thể điều hướng sang “Đơn hàng” và hiển thị đơn vừa tạo trong danh sách (dữ liệu mock).
+Sau khi bấm tạo đơn sẽ đưa đến phần in hóa đơn (print)
